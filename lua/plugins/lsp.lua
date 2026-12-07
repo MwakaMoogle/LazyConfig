@@ -22,7 +22,7 @@ return {
           "ts_ls",         
           "html",          
           "cssls",
-          "erlangls",      -- <-- ADDED ERLANG HERE
+          "elp",
         }, 
       })
     end,

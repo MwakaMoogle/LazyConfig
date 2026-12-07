@@ -2,27 +2,28 @@ return {
   "nvim-lualine/lualine.nvim",
   dependencies = { "nvim-tree/nvim-web-devicons" },
   config = function()
+    -- Custom function to fetch and display the current theme name
+    local function show_theme()
+      local name = vim.g.colors_name or "default"
+      -- Capitalize the first letter for a cleaner look
+      return "󰏘 " .. name:sub(1,1):upper() .. name:sub(2)
+    end
+
     require("lualine").setup({
       options = {
-        -- 'auto' tells Lualine to automatically match your Nvimgelion colorscheme
-        theme = "auto", 
-        
-        -- 'globalstatus' makes it so you only have ONE status bar at the very bottom of the app, 
-        -- even if you have multiple files open side-by-side. (Highly recommended!)
-        globalstatus = true, 
-        
-        -- These define the shapes of the separators between sections. 
-        -- You can change these to arrows like '' and '' if your terminal font supports them!
-        component_separators = { left = '|', right = '|'},
-        section_separators = { left = '', right = ''},
+        theme = "auto", -- Forces Lualine to sync with your active theme
+        component_separators = { left = '│', right = '│'},
+        section_separators = { left = '', right = '' },
+        globalstatus = true, -- Uses one unified bar across all split windows
       },
       sections = {
-        lualine_a = {'mode'},                  -- Shows NORMAL, INSERT, or VISUAL
-        lualine_b = {'branch', 'diff', 'diagnostics'}, -- Shows Git branch and code errors
-        lualine_c = {'filename'},              -- Shows the file you are editing
-        lualine_x = {'encoding', 'fileformat', 'filetype'}, -- Shows file info and icons
-        lualine_y = {'progress'},              -- Shows how far down the file you are (%)
-        lualine_z = {'location'}               -- Shows exact line and column number
+        lualine_a = {'mode'},
+        lualine_b = {'branch', 'diff', 'diagnostics'},
+        lualine_c = {'filename'},
+        -- Insert the custom theme widget into the right-hand section
+        lualine_x = { show_theme, 'encoding', 'fileformat', 'filetype'},
+        lualine_y = {'progress'},
+        lualine_z = {'location'}
       },
     })
   end
